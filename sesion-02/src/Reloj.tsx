@@ -6,7 +6,10 @@ function Reloj() {
     const [hora, setHora] = useState(ahora.getHours());
     const [minutos, setMinutos] = useState(ahora.getMinutes());
     const [segundos, setSegundos] = useState(ahora.getSeconds());
-    const [instantes, setInstantes] = useState<string[]>([]);
+    const [instantes, setInstantes] = useState<string[]>( () => {
+        const guardados = localStorage.getItem('instantes');
+        return guardados ? JSON.parse(guardados) : [];
+    });
     
     useEffect(() => {
         const timer = setInterval(() => {
@@ -17,6 +20,12 @@ function Reloj() {
         }, 1000);
         return () => clearInterval(timer);
     }, []);
+
+    useEffect(() => {
+
+        localStorage.setItem('instantes', JSON.stringify(instantes));
+
+    }, [instantes]);
 
     function guardarInstante() {
         const instante = new Date().toLocaleTimeString('es-ES', {
