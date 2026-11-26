@@ -6,6 +6,7 @@ function Reloj() {
     const [hora, setHora] = useState(ahora.getHours());
     const [minutos, setMinutos] = useState(ahora.getMinutes());
     const [segundos, setSegundos] = useState(ahora.getSeconds());
+    const [instantes, setInstantes] = useState<string[]>([]);
     
     useEffect(() => {
         const timer = setInterval(() => {
@@ -17,6 +18,16 @@ function Reloj() {
         return () => clearInterval(timer);
     }, []);
 
+    function guardarInstante() {
+        const instante = new Date().toLocaleTimeString('es-ES', {
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hourCycle: 'h23',
+        });
+        setInstantes(anteriores => [...anteriores, instante]);
+    }
+
     return (
         <div>
             <h1>Reloj</h1>
@@ -25,6 +36,12 @@ function Reloj() {
                 {String(minutos).padStart(2, '0')}:
                 {String(segundos).padStart(2, '0')}
             </h2>
+            <button type="button" onClick={guardarInstante}>Guardar instante</button>
+            <ul>
+                {instantes.map((instante, indice) => (
+                    <li key={indice}>{instante}</li>
+                ))}
+            </ul>
         </div>
     );
 }
