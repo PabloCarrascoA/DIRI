@@ -37,6 +37,12 @@ function Reloj() {
         setInstantes(anteriores => [...anteriores, instante]);
     }
 
+    function borrarInstante(indiceABorrar: number) {
+    setInstantes(anteriores =>
+        anteriores.filter((_, indice) => indice !== indiceABorrar)
+    );
+}
+
     return (
         <div>
             <h1>Reloj</h1>
@@ -48,7 +54,11 @@ function Reloj() {
             <button type="button" onClick={guardarInstante}>Guardar instante</button>
             <ul>
                 {instantes.map((instante, indice) => (
-                    <li key={indice}>{instante}</li>
+                    <li key={indice}>{instante}
+                        <button type="button" onClick={() => borrarInstante(indice)}>
+                            Borrar
+                        </button>
+                    </li>
                 ))}
             </ul>
         </div>
