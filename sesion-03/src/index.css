@@ -1,0 +1,62 @@
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f0f2f5;
+}
+
+.notificationsFrame {
+  max-width: 600px;
+  margin: 50px auto;
+}
+
+.panel {
+  background-color: white;
+  border-radius: 10px;
+  padding: 25px;
+  box-shadow: 0 2px 10px #ddd;
+}
+
+.header {
+  text-align: center;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 20px;
+}
+
+.header h1 {
+  color: #333;
+}
+
+.searchInput {
+  padding: 10px;
+  width: 80%;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.item {
+  padding: 15px 0;
+  border-bottom: 1px solid #eee;
+  min-height: 50px;
+}
+
+.avatar {
+  float: left;
+  margin-right: 15px;
+}
+
+.avatar img {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.time {
+  color: gray;
+  font-size: 12px;
+}
+
+.item p {
+  margin: 8px 0;
+}
