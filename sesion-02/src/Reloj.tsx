@@ -38,10 +38,10 @@ function Reloj() {
     }
 
     function borrarInstante(indiceABorrar: number) {
-    setInstantes(anteriores =>
-        anteriores.filter((_, indice) => indice !== indiceABorrar)
-    );
-}
+        setInstantes(anteriores =>
+            anteriores.filter((_, indice) => indice !== indiceABorrar)
+        );
+    }
 
     return (
         <div>
