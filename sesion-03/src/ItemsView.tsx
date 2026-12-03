@@ -1,7 +1,9 @@
+import { useParams } from 'react-router';
 import { useItemsViewModel } from './useItemsViewModel';
 
 export default function ItemsView() {
-  const { items } = useItemsViewModel();
+  const { id } = useParams();
+  const { items } = useItemsViewModel(id);
 
   return (
     <main>
@@ -22,6 +24,7 @@ export default function ItemsView() {
           ))}
         </tbody>
       </table>
+      {items.length === 0 && <p>No se encontró ningún producto con ese ID.</p>}
     </main>
   );
 }

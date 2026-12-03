@@ -1,3 +1,16 @@
+.menu-principal {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+nav [aria-current="page"] {
+  font-weight: bold;
+  text-decoration: underline;
+}
+
 .counter {
   font-size: 16px;
   padding: 5px 10px;
