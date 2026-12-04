@@ -1,3 +1,4 @@
+import { useRef, type SubmitEvent } from 'react';
 import { useParams } from 'react-router';
 import { useItemsViewModel } from './useItemsViewModel';
 
@@ -8,11 +9,26 @@ const formatoPrecio = new Intl.NumberFormat('es-ES', {
 
 export default function ItemsView() {
   const { id } = useParams();
-  const { items, productoSeleccionado, seleccionarProducto } = useItemsViewModel(id);
+  const { items, productoSeleccionado, seleccionarProducto, buscarProducto } = useItemsViewModel(id);
+  const dialogo = useRef<HTMLDialogElement>(null);
+
+  function enviarBusqueda(evento: SubmitEvent<HTMLFormElement>) {
+    evento.preventDefault();
+    const consulta = new FormData(evento.currentTarget).get('consulta');
+
+    if (typeof consulta === 'string' && !buscarProducto(consulta)) {
+      dialogo.current?.showModal();
+    }
+  }
 
   return (
     <main>
       <h1>Productos</h1>
+      <form onSubmit={enviarBusqueda} role="search">
+        <label htmlFor="consulta-producto">ID o nombre</label>{' '}
+        <input id="consulta-producto" name="consulta" type="search" required />{' '}
+        <button type="submit">Buscar</button>
+      </form>
       <table>
         <thead>
           <tr>
@@ -46,6 +62,13 @@ export default function ItemsView() {
           <p>Precio: {formatoPrecio.format(productoSeleccionado.precio)}</p>
         </section>
       )}
+      <dialog ref={dialogo} aria-labelledby="titulo-sin-resultados">
+        <h2 id="titulo-sin-resultados">Producto no encontrado</h2>
+        <p>No se encontró ningún producto con esa búsqueda.</p>
+        <form method="dialog">
+          <button type="submit">Cerrar</button>
+        </form>
+      </dialog>
     </main>
   );
 }
