@@ -14,6 +14,10 @@ function App() {
     setStudents(previous => [...previous, enrolledStudent]);
   }
 
+  function removeEnrolment(id: string) {
+    setStudents(previous => previous.filter(student => student.id !== id));
+  }
+
   return (
     <main>
       <FormSelector
@@ -25,7 +29,7 @@ function App() {
         chosenProgram={program}
         onStudentChanged={registerEnrolment}
       />
-      <EnrolList students={students} />
+      <EnrolList students={students} onStudentRemoved={removeEnrolment} />
     </main>
   );
 }
