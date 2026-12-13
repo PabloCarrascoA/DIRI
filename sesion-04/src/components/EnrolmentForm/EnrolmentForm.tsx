@@ -1,4 +1,4 @@
-import { useState, type SubmitEvent } from 'react';
+import { useState } from 'react';
 import './EnrolmentForm.css';
 
 type EnrolmentFormProps = {
@@ -7,18 +7,18 @@ type EnrolmentFormProps = {
 };
 
 function EnrolmentForm({ chosenProgram, onRegister }: EnrolmentFormProps) {
-  const [firstName, setFirstName] = useState('');
-  const [lastName, setLastName] = useState('');
   const [welcomeMessage, setWelcomeMessage] = useState('');
 
-  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
-    event.preventDefault();
+  function registerStudent(formData: FormData) {
+    const firstName = formData.get('fname');
+    const lastName = formData.get('lname');
+
     setWelcomeMessage(`Bienvenido/a ${firstName} ${lastName}`);
     onRegister();
   }
 
   return (
-    <form className="enrolment-form" onSubmit={handleSubmit}>
+    <form className="enrolment-form" action={registerStudent}>
       <h2>Datos del estudiante</h2>
       <p>Estudios: {chosenProgram}</p>
 
@@ -28,8 +28,6 @@ function EnrolmentForm({ chosenProgram, onRegister }: EnrolmentFormProps) {
           id="fname"
           name="fname"
           type="text"
-          value={firstName}
-          onChange={event => setFirstName(event.target.value)}
           required
         />
       </div>
@@ -40,8 +38,6 @@ function EnrolmentForm({ chosenProgram, onRegister }: EnrolmentFormProps) {
           id="lname"
           name="lname"
           type="text"
-          value={lastName}
-          onChange={event => setLastName(event.target.value)}
           required
         />
       </div>
