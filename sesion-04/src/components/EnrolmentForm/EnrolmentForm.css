@@ -1,0 +1,53 @@
+.enrolment-form {
+  max-width: 30rem;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  background: white;
+  box-shadow: 0 3px 10px #0003;
+}
+
+.enrolment-form h2 {
+  max-width: 13ch;
+  margin: 0 auto 1.5rem;
+  font-size: 2rem;
+  text-align: center;
+}
+
+.enrolment-form__field {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.enrolment-form input {
+  min-width: 0;
+  padding: 0.75rem;
+  border: 1px solid #d5d5d5;
+  font: inherit;
+}
+
+.enrolment-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.enrolment-form button {
+  padding: 0.65rem 0.9rem;
+  border: 0;
+  border-radius: 4px;
+  background: #2e7185;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.enrolment-form__actions p {
+  margin: 0;
+  color: #18752a;
+  font-style: italic;
+  overflow-wrap: anywhere;
+}
