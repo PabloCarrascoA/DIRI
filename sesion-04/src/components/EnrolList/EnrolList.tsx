@@ -1,5 +1,5 @@
 import { DetailsList, SelectionMode, initializeIcons, type IColumn } from '@fluentui/react';
-import { MdDelete } from 'react-icons/md';
+import { MdDelete, MdEdit } from 'react-icons/md';
 import { programNames, type EnrolledStudent } from '../../entities/Student';
 import './EnrolList.css';
 
@@ -21,9 +21,10 @@ const studentColumns: IColumn[] = [
 type EnrolListProps = {
   students: EnrolledStudent[];
   onStudentRemoved: (id: string) => void;
+  onStudentEditing: (student: EnrolledStudent) => void;
 };
 
-export default function EnrolList({ students, onStudentRemoved }: EnrolListProps) {
+export default function EnrolList({ students, onStudentRemoved, onStudentEditing }: EnrolListProps) {
   const columns: IColumn[] = [
     ...studentColumns,
     {
@@ -31,13 +32,22 @@ export default function EnrolList({ students, onStudentRemoved }: EnrolListProps
       name: 'Acciones',
       minWidth: 75,
       onRender: (student: EnrolledStudent) => (
-        <button
-          type="button"
-          aria-label={`Borrar matrícula de ${student.firstName} ${student.lastName}`}
-          onClick={() => onStudentRemoved(student.id)}
-        >
-          <MdDelete aria-hidden="true" />
-        </button>
+        <div>
+          <button
+            type="button"
+            aria-label={`Editar matrícula de ${student.firstName} ${student.lastName}`}
+            onClick={() => onStudentEditing(student)}
+          >
+            <MdEdit aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            aria-label={`Borrar matrícula de ${student.firstName} ${student.lastName}`}
+            onClick={() => onStudentRemoved(student.id)}
+          >
+            <MdDelete aria-hidden="true" />
+          </button>
+        </div>
       ),
     },
   ];

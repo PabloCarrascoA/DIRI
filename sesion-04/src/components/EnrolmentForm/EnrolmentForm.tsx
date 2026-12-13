@@ -1,27 +1,34 @@
 import { useState } from 'react';
-import { programNames, type Program, type Student } from '../../entities/Student';
+import { programNames, type EnrolledStudent, type Program, type Student } from '../../entities/Student';
 import './EnrolmentForm.css';
 
 type EnrolmentFormProps = {
   chosenProgram: Program;
+  editingStudent?: EnrolledStudent;
   onStudentChanged: (student: Student) => void;
+  onCancelEditing: () => void;
 };
 
-function EnrolmentForm({ chosenProgram, onStudentChanged }: EnrolmentFormProps) {
-  const [welcomeMessage, setWelcomeMessage] = useState('');
+function EnrolmentForm({
+  chosenProgram,
+  editingStudent,
+  onStudentChanged,
+  onCancelEditing,
+}: EnrolmentFormProps) {
+  const [message, setMessage] = useState('');
 
-  function registerStudent(formData: FormData) {
+  function saveStudent(formData: FormData) {
     const firstName = formData.get('fname');
     const lastName = formData.get('lname');
 
     if (typeof firstName !== 'string' || typeof lastName !== 'string') return;
 
-    setWelcomeMessage(`Bienvenido/a ${firstName} ${lastName}`);
-    onStudentChanged({ firstName, lastName, program: chosenProgram });
+    setMessage(editingStudent ? 'Matrícula actualizada.' : `Bienvenido/a ${firstName} ${lastName}`);
+    onStudentChanged({ id: editingStudent?.id, firstName, lastName, program: chosenProgram });
   }
 
   return (
-    <form className="enrolment-form" action={registerStudent}>
+    <form key={editingStudent?.id ?? 'new'} className="enrolment-form" action={saveStudent}>
       <h2>Datos del estudiante</h2>
       <p>Estudios: {programNames[chosenProgram]}</p>
 
@@ -31,6 +38,7 @@ function EnrolmentForm({ chosenProgram, onStudentChanged }: EnrolmentFormProps) 
           id="fname"
           name="fname"
           type="text"
+          defaultValue={editingStudent?.firstName ?? ''}
           required
         />
       </div>
@@ -41,13 +49,17 @@ function EnrolmentForm({ chosenProgram, onStudentChanged }: EnrolmentFormProps) 
           id="lname"
           name="lname"
           type="text"
+          defaultValue={editingStudent?.lastName ?? ''}
           required
         />
       </div>
 
       <div className="enrolment-form__actions">
-        <button type="submit">Registrar</button>
-        <p role="status">{welcomeMessage}</p>
+        <button type="submit">{editingStudent ? 'Actualizar' : 'Registrar'}</button>
+        {editingStudent && (
+          <button type="button" onClick={onCancelEditing}>Cancelar</button>
+        )}
+        {!editingStudent && <p role="status">{message}</p>}
       </div>
     </form>
   );
