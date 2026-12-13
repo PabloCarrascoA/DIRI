@@ -1,6 +1,5 @@
+import { programNames, type Program } from '../../entities/Student';
 import './FormSelector.css';
-
-export type Program = 'UG' | 'PG';
 
 type FormSelectorProps = {
   program: Program;
@@ -21,8 +20,8 @@ export default function FormSelector({
         value={program}
         onChange={event => onProgramChange(event.target.value === 'PG' ? 'PG' : 'UG')}
       >
-        <option value="UG">Grado</option>
-        <option value="PG">Postgrado</option>
+        <option value="UG">{programNames.UG}</option>
+        <option value="PG">{programNames.PG}</option>
       </select>
       <p>Matrículas del programa seleccionado: {enrolmentCount}</p>
     </div>

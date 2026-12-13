@@ -1,29 +1,31 @@
 import { useState } from 'react';
+import EnrolList from './components/EnrolList/EnrolList';
 import EnrolmentForm from './components/EnrolmentForm/EnrolmentForm.tsx';
-import FormSelector, { type Program } from './components/FormSelector/FormSelector';
+import FormSelector from './components/FormSelector/FormSelector';
+import type { EnrolledStudent, Program, Student } from './entities/Student';
 
 function App() {
   const [program, setProgram] = useState<Program>('UG');
-  const [enrolments, setEnrolments] = useState({ UG: 0, PG: 0 });
+  const [students, setStudents] = useState<EnrolledStudent[]>([]);
+  const enrolmentCount = students.filter(student => student.program === program).length;
 
-  function registerEnrolment() {
-    setEnrolments(previous => ({
-      ...previous,
-      [program]: previous[program] + 1,
-    }));
+  function registerEnrolment(student: Student) {
+    const enrolledStudent = { ...student, id: crypto.randomUUID() };
+    setStudents(previous => [...previous, enrolledStudent]);
   }
 
   return (
     <main>
       <FormSelector
         program={program}
-        enrolmentCount={enrolments[program]}
+        enrolmentCount={enrolmentCount}
         onProgramChange={setProgram}
       />
       <EnrolmentForm
-        chosenProgram={program === 'UG' ? 'Grado' : 'Postgrado'}
-        onRegister={registerEnrolment}
+        chosenProgram={program}
+        onStudentChanged={registerEnrolment}
       />
+      <EnrolList students={students} />
     </main>
   );
 }

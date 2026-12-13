@@ -1,26 +1,29 @@
 import { useState } from 'react';
+import { programNames, type Program, type Student } from '../../entities/Student';
 import './EnrolmentForm.css';
 
 type EnrolmentFormProps = {
-  chosenProgram: string;
-  onRegister: () => void;
+  chosenProgram: Program;
+  onStudentChanged: (student: Student) => void;
 };
 
-function EnrolmentForm({ chosenProgram, onRegister }: EnrolmentFormProps) {
+function EnrolmentForm({ chosenProgram, onStudentChanged }: EnrolmentFormProps) {
   const [welcomeMessage, setWelcomeMessage] = useState('');
 
   function registerStudent(formData: FormData) {
     const firstName = formData.get('fname');
     const lastName = formData.get('lname');
 
+    if (typeof firstName !== 'string' || typeof lastName !== 'string') return;
+
     setWelcomeMessage(`Bienvenido/a ${firstName} ${lastName}`);
-    onRegister();
+    onStudentChanged({ firstName, lastName, program: chosenProgram });
   }
 
   return (
     <form className="enrolment-form" action={registerStudent}>
       <h2>Datos del estudiante</h2>
-      <p>Estudios: {chosenProgram}</p>
+      <p>Estudios: {programNames[chosenProgram]}</p>
 
       <div className="enrolment-form__field">
         <label htmlFor="fname">Nombre</label>
