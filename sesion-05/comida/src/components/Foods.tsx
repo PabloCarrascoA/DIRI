@@ -4,15 +4,18 @@ import FoodOrder from './FoodOrder'
 
 interface FoodsProps {
   foodItems: MenuItem[]
+  onQuantityUpdated(id: number, quantity: number): void
 }
 
-function Foods({ foodItems }: FoodsProps) {
+function Foods({ foodItems, onQuantityUpdated }: FoodsProps) {
   const [selectedFood, setSelectedFood] = useState<MenuItem | null>(null)
   const [confirmation, setConfirmation] = useState('')
 
   function confirmOrder(id: number, quantity: number) {
     const food = foodItems.find(item => item.id === id)
-    if (food) setConfirmation(`Pedido enviado: ${quantity} × ${food.name}.`)
+    if (!food || quantity < 1 || quantity > food.quantity) return
+    onQuantityUpdated(id, quantity)
+    setConfirmation(`Pedido enviado: ${quantity} × ${food.name}.`)
   }
 
   if (selectedFood) {
@@ -40,8 +43,12 @@ function Foods({ foodItems }: FoodsProps) {
             <img src={`/images/${item.image}`} alt={item.name} />
             <div className="foodItem">
               <h3>
-                <button className="chooseFood" onClick={() => setSelectedFood(item)}>
-                  {item.name}
+                <button
+                  className="chooseFood"
+                  disabled={item.quantity === 0}
+                  onClick={() => setSelectedFood(item)}
+                >
+                  {item.name}{item.quantity === 0 && ' (Agotado)'}
                 </button>
               </h3>
               <strong>{item.price}€</strong>

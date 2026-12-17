@@ -3,7 +3,7 @@ import type { MenuItem } from './entities/entities'
 
 const Foods = lazy(() => import('./components/Foods'))
 
-const menuItems: MenuItem[] = [
+const initialMenuItems: MenuItem[] = [
   {
     id: 1,
     name: 'Hamburguesa de Pollo',
@@ -39,7 +39,16 @@ const menuItems: MenuItem[] = [
 ]
 
 function App() {
+  const [menuItems, setMenuItems] = useState(initialMenuItems)
   const [isChooseFoodPage, setIsChooseFoodPage] = useState(false)
+
+  function updateStock(id: number, quantity: number) {
+    setMenuItems(items => items.map(item =>
+      item.id === id && quantity > 0 && quantity <= item.quantity
+        ? { ...item, quantity: item.quantity - quantity }
+        : item
+    ))
+  }
 
   return (
     <main>
@@ -52,7 +61,7 @@ function App() {
 
       {isChooseFoodPage ? (
         <Suspense fallback={<p role="status">Cargando la carta…</p>}>
-          <Foods foodItems={menuItems} />
+          <Foods foodItems={menuItems} onQuantityUpdated={updateStock} />
         </Suspense>
       ) : (
         <>
