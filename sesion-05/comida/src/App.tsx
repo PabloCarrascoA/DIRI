@@ -1,4 +1,5 @@
 import { lazy, Suspense, useState } from 'react'
+import Cart from './components/Cart'
 import type { MenuItem } from './entities/entities'
 
 const Foods = lazy(() => import('./components/Foods'))
@@ -39,15 +40,30 @@ const initialMenuItems: MenuItem[] = [
 ]
 
 function App() {
-  const [menuItems, setMenuItems] = useState(initialMenuItems)
+  const [cart, setCart] = useState<Record<number, number>>({})
   const [isChooseFoodPage, setIsChooseFoodPage] = useState(false)
 
-  function updateStock(id: number, quantity: number) {
-    setMenuItems(items => items.map(item =>
-      item.id === id && quantity > 0 && quantity <= item.quantity
-        ? { ...item, quantity: item.quantity - quantity }
-        : item
-    ))
+  // Las unidades del carrito se reservan del stock inicial.
+  const menuItems = initialMenuItems.map(item => ({
+    ...item,
+    quantity: item.quantity - (cart[item.id] ?? 0),
+  }))
+  const cartItems = initialMenuItems
+    .filter(item => cart[item.id] > 0)
+    .map(item => ({ ...item, quantity: cart[item.id] }))
+
+  function addToCart(id: number, quantity: number) {
+    const food = initialMenuItems.find(item => item.id === id)
+    if (!food || !Number.isInteger(quantity) || quantity < 1) return
+
+    setCart(current => {
+      const units = (current[id] ?? 0) + quantity
+      return units <= food.quantity ? { ...current, [id]: units } : current
+    })
+  }
+
+  function removeFromCart(id: number) {
+    setCart(current => ({ ...current, [id]: 0 }))
   }
 
   return (
@@ -61,7 +77,7 @@ function App() {
 
       {isChooseFoodPage ? (
         <Suspense fallback={<p role="status">Cargando la carta…</p>}>
-          <Foods foodItems={menuItems} onQuantityUpdated={updateStock} />
+          <Foods foodItems={menuItems} onQuantityUpdated={addToCart} />
         </Suspense>
       ) : (
         <>
@@ -76,6 +92,7 @@ function App() {
           </ul>
         </>
       )}
+      <Cart items={cartItems} onRemove={removeFromCart} />
     </main>
   )
 }

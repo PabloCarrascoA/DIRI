@@ -30,7 +30,7 @@ function FoodOrder({ food, onQuantityUpdated, onReturnToMenu }: FoodOrderProps) 
           onChange={event => setQuantity(event.target.value)} />
       </label>
       <strong aria-live="polite">
-        {valid ? `Total: ${food.price * units}€` : `Elige entre 1 y ${food.quantity} unidades enteras.`}
+        {sent || valid ? `Total: ${food.price * units}€` : `Elige entre 1 y ${food.quantity} unidades enteras.`}
       </strong>
       <div className="orderActions">
         <button type="submit" disabled={!valid || sent}>Enviar Pedido</button>

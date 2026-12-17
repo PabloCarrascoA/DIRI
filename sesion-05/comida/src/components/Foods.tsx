@@ -8,7 +8,8 @@ interface FoodsProps {
 }
 
 function Foods({ foodItems, onQuantityUpdated }: FoodsProps) {
-  const [selectedFood, setSelectedFood] = useState<MenuItem | null>(null)
+  const [selectedId, setSelectedId] = useState<number | null>(null)
+  const selectedFood = foodItems.find(item => item.id === selectedId)
   const [confirmation, setConfirmation] = useState('')
 
   function confirmOrder(id: number, quantity: number) {
@@ -25,7 +26,7 @@ function Foods({ foodItems, onQuantityUpdated }: FoodsProps) {
           food={selectedFood}
           onQuantityUpdated={confirmOrder}
           onReturnToMenu={() => {
-            setSelectedFood(null)
+            setSelectedId(null)
             setConfirmation('')
           }}
         />
@@ -46,7 +47,7 @@ function Foods({ foodItems, onQuantityUpdated }: FoodsProps) {
                 <button
                   className="chooseFood"
                   disabled={item.quantity === 0}
-                  onClick={() => setSelectedFood(item)}
+                  onClick={() => setSelectedId(item.id)}
                 >
                   {item.name}{item.quantity === 0 && ' (Agotado)'}
                 </button>
