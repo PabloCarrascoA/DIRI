@@ -72,3 +72,54 @@ img { display: block; width: 100%; aspect-ratio: 5 / 2; }
   color: #546158;
   line-height: 1.5;
 }
+
+li:has(.chooseFood) { position: relative; }
+.chooseFood {
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+  text-align: left;
+}
+
+.chooseFood::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.chooseFood:hover { background: transparent; color: #176444; }
+li:has(.chooseFood:hover, .chooseFood:focus-visible) { outline: 2px solid #176444; }
+
+.order {
+  display: grid;
+  gap: 1rem;
+  max-width: 26rem;
+  margin: 2rem auto 1rem;
+  padding: 1.25rem;
+  border: 1px solid #e5e5dd;
+  border-radius: .9rem;
+  background: white;
+}
+
+.order h2 { margin: 0; }
+.order img { border-radius: .6rem; }
+.order label, .orderActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .75rem;
+}
+
+.order input {
+  width: 5rem;
+  padding: .5rem;
+  border: 1px solid #88988e;
+  border-radius: .4rem;
+  font: inherit;
+}
+
+.order button[type="button"] { background: #e6efe9; color: #154a36; }
+.order button:disabled { opacity: .6; cursor: default; }
+.confirmation { text-align: center; color: #176444; font-weight: 600; }
