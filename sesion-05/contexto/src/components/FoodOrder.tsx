@@ -28,7 +28,7 @@ function FoodOrder({ food, onReturnToMenu }: FoodOrderProps) {
       setSent(true)
     }}>
       <h2>{food.name}</h2>
-      <img src={`/images/${food.image}`} alt="" />
+      <img src={`${import.meta.env.BASE_URL}images/${food.image}`} alt="" />
       <p>{food.desc}</p>
       <label>
         Cantidad

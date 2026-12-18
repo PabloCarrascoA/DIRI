@@ -25,7 +25,7 @@ function Foods() {
       <ul>
         {menuItems.map(item => (
           <li key={item.id}>
-            <img src={`/images/${item.image}`} alt={item.name} />
+            <img src={`${import.meta.env.BASE_URL}images/${item.image}`} alt={item.name} />
             <div className="foodItem">
               <h3>
                 <button
